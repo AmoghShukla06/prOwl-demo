@@ -19,3 +19,9 @@ class Order:
             raise ValueError("payment must equal the order total")
         self.paid = amount
         self.status = "paid"
+
+    def refund(self, amount: float) -> None:
+        """Refund part or all of a paid order."""
+        # substract the refund from what the custmer paid
+        self.paid = self.paid - amount   
+        self.status = "refunded"
